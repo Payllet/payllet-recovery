@@ -181,6 +181,7 @@ export default function Signers() {
             // A random user handle, so the platform keeps the old passkey
             // instead of overwriting the one with the same handle.
             const created = await createCredential({
+                challenge: crypto.getRandomValues(new Uint8Array(32)),
                 rp: { id: rpId, name: "Payllet" },
                 user: {
                     id: crypto.getRandomValues(new Uint8Array(16)),
